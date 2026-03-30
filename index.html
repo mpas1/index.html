@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz mat-fiz-inf</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Quiz: Czy nadajesz się na mat-fiz-inf?</h1>
+
+<form id="quizForm">
+
+<div class="question">
+    <p>1. Co robisz, gdy trafiasz na trudne zadanie?</p>
+    <input type="radio" name="q1" value="2"> A) Kombinuję<br>
+    <input type="radio" name="q1" value="1"> B) Szukam rozwiązania<br>
+    <input type="radio" name="q1" value="0"> C) Odpuszczam
+</div>
+
+<div class="question">
+    <p>2. Jak reagujesz na zagadki logiczne?</p>
+    <input type="radio" name="q2" value="2"> A) Lubię je<br>
+    <input type="radio" name="q2" value="1"> B) Czasami<br>
+    <input type="radio" name="q2" value="0"> C) Nudzę się
+</div>
+
+<div class="question">
+    <p>3. Jak czujesz się z przedmiotami ścisłymi?</p>
+    <input type="radio" name="q3" value="2"> A) Bardzo dobrze<br>
+    <input type="radio" name="q3" value="1"> B) Średnio<br>
+    <input type="radio" name="q3" value="0"> C) Słabo
+</div>
+
+<div class="question">
+    <p>4. Czy masz cierpliwość do trudnych problemów?</p>
+    <input type="radio" name="q4" value="2"> A) Tak<br>
+    <input type="radio" name="q4" value="1"> B) Trochę<br>
+    <input type="radio" name="q4" value="0"> C) Nie
+</div>
+
+<div class="question">
+    <p>5. Co bardziej Cię interesuje?</p>
+    <input type="radio" name="q5" value="2"> A) Nauki ścisłe<br>
+    <input type="radio" name="q5" value="1"> B) Różne rzeczy<br>
+    <input type="radio" name="q5" value="0"> C) Humanistyczne
+</div>
+
+<button type="button" onclick="calculateScore()">Sprawdź wynik</button>
+
+</form>
+
+<div id="result"></div>
+
+<script>
+function calculateScore() {
+    let total = 0;
+    let form = document.forms["quizForm"];
+
+    for (let i = 1; i <= 5; i++) {
+        let q = form["q" + i];
+        for (let j = 0; j < q.length; j++) {
+            if (q[j].checked) {
+                total += parseInt(q[j].value);
+            }
+        }
+    }
+
+    let resultText = "";
+
+    if (total >= 8) {
+        resultText = "💪 Idealny kandydat na mat-fiz-inf!";
+    } else if (total >= 5) {
+        resultText = "⚖️ Dasz radę, ale będzie wyzwanie.";
+    } else {
+        resultText = "🤔 Może to nie najlepszy wybór.";
+    }
+
+    document.getElementById("result").innerText = 
+        "Twój wynik: " + total + " punktów. " + resultText;
+}
+</script>
+
+</body>
+</html>
